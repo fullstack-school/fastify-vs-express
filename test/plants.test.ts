@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { edited, outcome, PORT } from '../src/plants.ts';
 import { type Postgres, startPostgres } from '../src/postgres.ts';
-import { type Recording, record } from '../src/replay.ts';
+import { diff, type Recording, record } from '../src/replay.ts';
 
 let postgres: Postgres;
 let port: Recording;
@@ -82,4 +83,24 @@ test('RETURNING * sends the password hash from Express, and the response schema 
   );
   assert.match(String(body(express, 'sign up').password_hash), /^scrypt/);
   assert.deepEqual(Object.keys(body(fastify, 'sign up')), ['id', 'email', 'name', 'created_at']);
+});
+
+test('two plugins bring back the 304 and gzipped request bodies, and change nothing else', async () => {
+  const dir = edited(PORT, 'fastify-restored', [
+    'src/app.ts',
+    '  // Only JSON is accepted;',
+    '  keepExpressExtras(app);\n  // Only JSON is accepted;',
+  ]);
+  const file = `${dir}/src/app.ts`;
+  const source = readFileSync(file, 'utf8');
+  const url = "import { keepExpressExtras } from '../../../../src/restore.ts';";
+  writeFileSync(file, `${url}\n${source}`);
+  const restored = await record(postgres, dir);
+  const statusChanges = [...diff(port, restored)].filter(([, kind]) => kind !== 'headers');
+  assert.deepEqual(statusChanges, [
+    ['gzipped JSON', 'status'],
+    ['GET again with If-None-Match', 'status'],
+  ]);
+  assert.equal(restored.get('gzipped JSON')?.status, 201);
+  assert.equal(restored.get('GET again with If-None-Match')?.status, 304);
 });

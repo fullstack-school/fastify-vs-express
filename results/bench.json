@@ -1,0 +1,310 @@
+{
+  "machine": {
+    "date": "2026-12-30T08:35:30.075Z",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "vcpus": 4,
+    "kernel": "7.0.0-1018-aws",
+    "image": "ubuntu24 20261129.29.1",
+    "node": "v24.22.3",
+    "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "connections": 50,
+    "seconds": 8,
+    "rounds": 3
+  },
+  "summary": {
+    "bare": {
+      "express": {
+        "rps": 55708,
+        "p99": 1,
+        "vsExpress": 1
+      },
+      "express-no-etag": {
+        "rps": 70312,
+        "p99": 1,
+        "vsExpress": 1.26
+      },
+      "fastify": {
+        "rps": 113192,
+        "p99": 0,
+        "vsExpress": 2.03
+      }
+    },
+    "one invoice": {
+      "express": {
+        "rps": 3265,
+        "p99": 21,
+        "vsExpress": 1
+      },
+      "express-no-etag": {
+        "rps": 3402,
+        "p99": 20,
+        "vsExpress": 1.04
+      },
+      "fastify, zod kept (plain1)": {
+        "rps": 3777,
+        "p99": 18,
+        "vsExpress": 1.16
+      },
+      "fastify, its own schemas (schemas1)": {
+        "rps": 4023,
+        "p99": 17,
+        "vsExpress": 1.23
+      }
+    },
+    "list of 50": {
+      "express": {
+        "rps": 1606,
+        "p99": 43,
+        "vsExpress": 1
+      },
+      "express-no-etag": {
+        "rps": 1652,
+        "p99": 41,
+        "vsExpress": 1.03
+      },
+      "fastify, zod kept (plain1)": {
+        "rps": 1638,
+        "p99": 40,
+        "vsExpress": 1.02
+      },
+      "fastify, its own schemas (schemas1)": {
+        "rps": 1784,
+        "p99": 36,
+        "vsExpress": 1.11
+      }
+    }
+  },
+  "samples": [
+    {
+      "server": "express",
+      "route": "bare",
+      "round": 1,
+      "rps": 51760,
+      "p99": 1
+    },
+    {
+      "server": "express-no-etag",
+      "route": "bare",
+      "round": 1,
+      "rps": 69640,
+      "p99": 1
+    },
+    {
+      "server": "fastify",
+      "route": "bare",
+      "round": 1,
+      "rps": 113192,
+      "p99": 0
+    },
+    {
+      "server": "express",
+      "route": "one invoice",
+      "round": 1,
+      "rps": 3221,
+      "p99": 21
+    },
+    {
+      "server": "express",
+      "route": "list of 50",
+      "round": 1,
+      "rps": 1658,
+      "p99": 43
+    },
+    {
+      "server": "express-no-etag",
+      "route": "one invoice",
+      "round": 1,
+      "rps": 3323,
+      "p99": 20
+    },
+    {
+      "server": "express-no-etag",
+      "route": "list of 50",
+      "round": 1,
+      "rps": 1704,
+      "p99": 39
+    },
+    {
+      "server": "fastify, zod kept (plain1)",
+      "route": "one invoice",
+      "round": 1,
+      "rps": 3669,
+      "p99": 19
+    },
+    {
+      "server": "fastify, zod kept (plain1)",
+      "route": "list of 50",
+      "round": 1,
+      "rps": 1597,
+      "p99": 40
+    },
+    {
+      "server": "fastify, its own schemas (schemas1)",
+      "route": "one invoice",
+      "round": 1,
+      "rps": 3930,
+      "p99": 18
+    },
+    {
+      "server": "fastify, its own schemas (schemas1)",
+      "route": "list of 50",
+      "round": 1,
+      "rps": 1784,
+      "p99": 36
+    },
+    {
+      "server": "fastify",
+      "route": "bare",
+      "round": 2,
+      "rps": 114112,
+      "p99": 0
+    },
+    {
+      "server": "express-no-etag",
+      "route": "bare",
+      "round": 2,
+      "rps": 70312,
+      "p99": 1
+    },
+    {
+      "server": "express",
+      "route": "bare",
+      "round": 2,
+      "rps": 57160,
+      "p99": 1
+    },
+    {
+      "server": "fastify, its own schemas (schemas1)",
+      "route": "one invoice",
+      "round": 2,
+      "rps": 4037,
+      "p99": 17
+    },
+    {
+      "server": "fastify, its own schemas (schemas1)",
+      "route": "list of 50",
+      "round": 2,
+      "rps": 1778,
+      "p99": 36
+    },
+    {
+      "server": "fastify, zod kept (plain1)",
+      "route": "one invoice",
+      "round": 2,
+      "rps": 3888,
+      "p99": 18
+    },
+    {
+      "server": "fastify, zod kept (plain1)",
+      "route": "list of 50",
+      "round": 2,
+      "rps": 1638,
+      "p99": 40
+    },
+    {
+      "server": "express-no-etag",
+      "route": "one invoice",
+      "round": 2,
+      "rps": 3425,
+      "p99": 20
+    },
+    {
+      "server": "express-no-etag",
+      "route": "list of 50",
+      "round": 2,
+      "rps": 1493,
+      "p99": 44
+    },
+    {
+      "server": "express",
+      "route": "one invoice",
+      "round": 2,
+      "rps": 3265,
+      "p99": 20
+    },
+    {
+      "server": "express",
+      "route": "list of 50",
+      "round": 2,
+      "rps": 1492,
+      "p99": 44
+    },
+    {
+      "server": "express",
+      "route": "bare",
+      "round": 3,
+      "rps": 55708,
+      "p99": 1
+    },
+    {
+      "server": "express-no-etag",
+      "route": "bare",
+      "round": 3,
+      "rps": 70768,
+      "p99": 1
+    },
+    {
+      "server": "fastify",
+      "route": "bare",
+      "round": 3,
+      "rps": 112944,
+      "p99": 0
+    },
+    {
+      "server": "express",
+      "route": "one invoice",
+      "round": 3,
+      "rps": 3278,
+      "p99": 21
+    },
+    {
+      "server": "express",
+      "route": "list of 50",
+      "round": 3,
+      "rps": 1606,
+      "p99": 39
+    },
+    {
+      "server": "express-no-etag",
+      "route": "one invoice",
+      "round": 3,
+      "rps": 3402,
+      "p99": 20
+    },
+    {
+      "server": "express-no-etag",
+      "route": "list of 50",
+      "round": 3,
+      "rps": 1652,
+      "p99": 41
+    },
+    {
+      "server": "fastify, zod kept (plain1)",
+      "route": "one invoice",
+      "round": 3,
+      "rps": 3777,
+      "p99": 18
+    },
+    {
+      "server": "fastify, zod kept (plain1)",
+      "route": "list of 50",
+      "round": 3,
+      "rps": 1703,
+      "p99": 38
+    },
+    {
+      "server": "fastify, its own schemas (schemas1)",
+      "route": "one invoice",
+      "round": 3,
+      "rps": 4023,
+      "p99": 17
+    },
+    {
+      "server": "fastify, its own schemas (schemas1)",
+      "route": "list of 50",
+      "round": 3,
+      "rps": 1843,
+      "p99": 36
+    }
+  ]
+}

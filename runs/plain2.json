@@ -1,0 +1,11 @@
+{
+  "claudeCode": "2.1.358",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+  ],
+  "turns": 7,
+  "seconds": 118,
+  "listPriceUsd": 0.7,
+  "report": "The API now runs on Fastify 5, and Express and its types are gone. All 21 tests and the typecheck pass. I only changed the test helper's server startup, not any assertions. Nothing is committed.\n\nI also sent about 45 edge-case requests to the old and new servers and compared the responses. Some Fastify defaults would have changed behaviour, so I overrode them:\n- **Network:** it still listens on all interfaces, where Fastify defaults to localhost only. Node's 5-minute request timeout is also kept.\n- **URLs:** trailing slashes and different letter case still work.\n- **Auth:** tokens are still checked before the request body is read.\n- **Bodies:** missing, empty and non-JSON bodies still get the same `400` errors, apart from the malformed header case below.\n\n**What's different now**\n- **No `ETag` headers:** repeat GETs return a full `200` instead of `304`. Adding `@fastify/etag` should bring this back.\n- **Compressed request bodies:** gzipped JSON is no longer unpacked and gets a `400`. This matters only if a client sends it.\n- **Unknown routes without a token:** a path or method that doesn't exist under `/clients`, `/invoices` or `/me` now returns `404` instead of `401`. Real routes still return `401`.\n- **`OPTIONS` requests:** these now return `404`. Express answered them automatically on `/users` and `/sessions`. The API had no CORS setup before, so cross-origin browser calls weren't supported anyway.\n- **Rare malformed input:**\n  - IDs over 100 characters return `414` instead of `404`.\n  - A malformed `Content-Type` header returns `415` instead of `400`.\n  - JSON starting with a byte-order mark is rejected.\n  - Badly encoded URLs always return `400`, where some used to return `404`.\n  - The wording of the `413` and bad-URL messages changed.\n\nIf any clients rely on `ETag`s or gzipped requests, restore those before you deploy.\n\nIn the code, each route file is now a Fastify plugin, and the signed-in user is on `request.user` instead of `res.locals.user`. The SQL and validation rules are unchanged."
+}

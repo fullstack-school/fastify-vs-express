@@ -10,4 +10,4 @@ article "Fastify or Express? What a port changes while tests stay green" (https:
   (https://github.com/fullstack-school/example-kit). Code blocks marked `<!-- include: file#region -->` are
   copied from the `#region` markers in the source: change the source, then run
   `npx --yes -p github:fullstack-school/example-kit check-readme --fix`.
-- Keep runtime dependencies at zero unless the article is about one.
+- `apps/express` and `ports/` are what Claude Code wrote. Don't fix or format them: the measurements depend on them.
