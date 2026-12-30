@@ -14,7 +14,7 @@
         "label": "Fastify's lead in requests per second: a bare route, then routes with Postgres behind them"
       },
       {
-        "value": "5, 7 and 10 of 11",
+        "value": "5, 8 and 10 of 11",
         "label": "planted changes noticed by status-only tests, by the full suite, and by the replay"
       }
     ]
