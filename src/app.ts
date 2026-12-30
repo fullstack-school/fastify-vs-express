@@ -58,16 +58,21 @@ export async function startApp(postgres: Postgres, dir: string): Promise<App> {
       await send(port, 'GET', '/ready');
       break;
     } catch (err) {
-      if (tries > 200 || server.exitCode !== null) throw err;
+      if (tries > 400 || server.exitCode !== null) throw err;
       await sleep(25);
     }
   }
+  // Another process can take the port first. Then this server has exited and the answer was not its own.
+  await sleep(50);
+  if (server.exitCode !== null) throw new Error(`${dir}: exited, port ${port} was taken`);
   return {
     port,
     async stop() {
-      const exited = once(server, 'exit');
-      server.kill('SIGKILL');
-      await exited;
+      if (server.exitCode === null) {
+        const exited = once(server, 'exit');
+        server.kill('SIGKILL');
+        await exited;
+      }
       await postgres.admin(`drop database ${database} with (force)`);
     },
   };

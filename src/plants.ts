@@ -113,11 +113,15 @@ export default Object.assign(ignore, {
 
 /** Runs one folder of tests and returns the names of the tests that failed. */
 export async function failures(postgres: Postgres, dir: string, folder: string) {
-  const child = spawn(process.execPath, ['--test', '--test-reporter=tap', `${folder}/*.test.ts`], {
-    cwd: dir,
-    env: { ...process.env, DATABASE_URL: postgres.url('postgres'), NODE_TEST_CONTEXT: undefined },
-    stdio: ['ignore', 'pipe', 'ignore'],
-  });
+  const child = spawn(
+    process.execPath,
+    ['--test', '--test-timeout=60000', '--test-reporter=tap', `${folder}/*.test.ts`],
+    {
+      cwd: dir,
+      env: { ...process.env, DATABASE_URL: postgres.url('postgres'), NODE_TEST_CONTEXT: undefined },
+      stdio: ['ignore', 'pipe', 'ignore'],
+    },
+  );
   let tap = '';
   child.stdout.on('data', (chunk) => {
     tap += chunk;
