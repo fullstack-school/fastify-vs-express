@@ -1,0 +1,40 @@
+{
+  "name": "fastify-vs-express",
+  "private": true,
+  "type": "module",
+  "description": "One Express and Postgres API, the Fastify ports Claude Code made of it, and 101 requests that show what changed while every test passed.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=2 test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "replay": "node src/replay-cli.ts",
+    "plant": "node src/plant-cli.ts",
+    "bench": "node src/bench.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "@types/express": "5.0.6",
+    "@types/pg": "8.23.1",
+    "@fastify/type-provider-json-schema-to-ts": "5.0.1",
+    "autocannon": "9.0.0",
+    "@types/autocannon": "7.12.7",
+    "embedded-postgres": "18.7.0-beta.19"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "fastify": "5.12.10",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "allowScripts": {
+    "@embedded-postgres/linux-x64@18.7.0-beta.19": true
+  }
+}

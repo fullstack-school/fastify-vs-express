@@ -1,0 +1,11 @@
+{
+  "claudeCode": "2.1.358",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+  ],
+  "turns": 15,
+  "seconds": 283,
+  "listPriceUsd": 0.98,
+  "report": "The API now runs on Fastify 5, and Express is gone from the code and dependencies. All 21 existing tests pass with their assertions unchanged, and the type check is clean. I also started the real server and confirmed that it answers requests and shuts down cleanly. Nothing is committed.\n\nThe routes, SQL, validation and error format are the same. Tokens are still checked before a request body is read. The new `src/body.ts` parses JSON bodies, and the test helper now starts the server the Fastify way.\n\nI sent 58 edge-case requests to both versions and compared the responses. I set several Fastify options to match Express, such as listening on all interfaces, ignoring URL case and trailing slashes, and keeping a 5-minute request timeout.\n\n**What still behaves differently**\n- **Compressed request bodies:** gzipped JSON used to work and now gets a `415` with a clear message, which I added to the README. This is the one most likely to affect a client, so tell me if any of yours compress requests and I'll add support.\n- **ETags:** responses no longer include one, so clients that relied on `304 Not Modified` get a full `200` instead. `@fastify/etag` would restore this.\n- **`OPTIONS` requests:** these return `404` instead of listing the allowed methods. There was no CORS support before, so browser access from other sites isn't affected.\n- **Malformed requests:**\n  - Broken URL encoding such as `/%zz` always returns `400`, where it could be `401` or `404` before.\n  - An invalid `Content-Type` such as `json` returns `415` instead of `400`.\n  - An unknown charset is ignored rather than refused.\n  - An empty JSON body and an oversized body keep their status codes, but the messages are worded differently.\n- **Idle connections:** Fastify keeps them open for 72 seconds, compared with Node's 5.\n\n**IPv6:** I couldn't test it because it's turned off on this machine. The server listens on `::`, which also accepts IPv4 here. A host with no IPv6 support at all would need `0.0.0.0` in `src/server.ts`."
+}
