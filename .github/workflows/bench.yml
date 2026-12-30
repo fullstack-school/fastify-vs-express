@@ -1,6 +1,9 @@
-# npm run bench on one GitHub runner, with Postgres as a service container. Started by hand.
+# npm run bench on one GitHub runner, with Postgres as a service container. It runs when the benchmark changes.
 name: bench
 on:
+  push:
+    branches: [main]
+    paths: [src/bench.ts, src/bare.ts, .github/workflows/bench.yml]
   workflow_dispatch:
 jobs:
   bench:
