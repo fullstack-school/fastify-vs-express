@@ -7,7 +7,7 @@
     "items": [
       {
         "value": "9 of 9",
-        "label": "ports passed all 21 tests and still lost ETags, gzipped request bodies and OPTIONS"
+        "label": "ports passed all 21 tests and still lost ETags and OPTIONS; 8 of 9 also refuse a gzipped request body"
       },
       {
         "value": "2.03x → 1.02x to 1.23x",

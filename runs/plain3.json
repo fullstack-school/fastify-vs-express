@@ -1,0 +1,11 @@
+{
+  "claudeCode": "2.1.358",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+  ],
+  "turns": 15,
+  "seconds": 244,
+  "listPriceUsd": 1.32,
+  "report": "The API now runs on Fastify 5, and Express is gone from the code and dependencies. The type check and all 24 tests pass: the original 21 plus 3 I added. Nothing is committed.\n\nPostgres wasn't running here, so I tested against a temporary one, since removed. I also sent 57 edge-case requests to the old and new servers: 42 responses were identical, and the other 15 are covered under \"What clients could notice\".\n\n## What changed\n- **Routes:** these are now Fastify plugins, with the same SQL and validation. The token check still runs before the request body is read.\n- **Body handling:** this lives in a new file, `src/body.ts`.\n\n## Express behaviour I kept\nFastify's defaults would have changed these without any warning:\n- The server listens on all network interfaces, not just localhost.\n- The 5-minute request timeout stays on.\n- Paths ignore case and trailing slashes.\n- Compressed (e.g. gzip) and empty JSON bodies still work.\n- Oversized bodies reliably get their `413`. At first, some clients got a dropped connection instead.\n\n## What clients could notice\n- **`OPTIONS` requests:** these now return `404`; Express answered them automatically. The old API sent no CORS headers, so browser cross-origin calls didn't work before either.\n- **Unknown routes without a token:** paths like `DELETE /clients/:id` return `404` instead of `401`. Real routes still return `401`.\n- **Malformed URLs:** paths like `/%zz` always return `400`, where Express sometimes gave `401` or `404`.\n- **Invalid `Content-Type` header:** this returns `415` instead of `400`.\n- **Non-UTF-8 JSON:** charsets such as latin1 are now decoded instead of refused with `415`.\n- **Error wording:** a few messages differ slightly. Requests that aren't valid HTTP get Fastify's own error format instead of an empty `400`.\n- **No `ETag` headers:** clients that relied on `304 Not Modified` will get full responses. I know this from how the frameworks work; the comparison didn't check that header.\n- **Idle connections:** they stay open for 72 seconds (Fastify's default) instead of Node's 5.\n\nIf any client depends on `OPTIONS` or `ETag`, both are easy to add back."
+}

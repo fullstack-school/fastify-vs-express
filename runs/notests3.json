@@ -1,0 +1,11 @@
+{
+  "claudeCode": "2.1.358",
+  "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+  ],
+  "turns": 8,
+  "seconds": 287,
+  "listPriceUsd": 1.24,
+  "report": "The API now runs on Fastify 5, with JSON Schemas for all request validation and responses; Express and zod are gone. It typechecks, and nothing is committed.\n\nThe repo has no tests, so I sent 132 identical requests to the old and new versions, each on its own throwaway Postgres (your `DATABASE_URL` wasn't touched):\n- **Identical:** 97 matched on status, body and the main headers, ignoring generated ids, tokens and timestamps.\n- **Different error text:** 34 had the same status but different error wording or order.\n- **Different status:** one, the first item under \"What clients could notice\".\n\n## How it works now\n- **Strict bodies:** by default Fastify converts types and silently drops unknown fields. I turned that off, so `\"30\"` is still refused as a number and unknown fields still get a 400. Only URL values are converted.\n- **Types:** request types are inferred from the schemas, as they were with zod.\n- **Responses:** only fields listed in the response schema are sent, so a new column won't appear until you add it there.\n- **Dependencies:** I added `ajv` directly, because bodies and URLs need different settings. `@fastify/type-provider-json-schema-to-ts` is a dev dependency.\n- **Outside the schemas:** the invoice total limit is checked in the handler, because JSON Schema can't add up line items.\n\n## What clients could notice\n- Unknown paths under `/clients`, `/invoices` or `/me` now return 404 without a token, instead of 401.\n- zod's built-in messages have changed, e.g. \"Required\" instead of \"Invalid input: expected string, received undefined\". The phone and date messages were also merged into one each. Field names and the error format are the same.\n\nI didn't test these three:\n- Responses no longer have an `ETag`, so there are no 304s. `@fastify/etag` would restore that.\n- Gzipped request bodies are no longer unpacked.\n- Length limits count an emoji as one character, not two.\n\nThe README also has a sentence fragment ending \"and drops them afterwards\", which looks left over from a removed test section. It was there before, so I left it."
+}

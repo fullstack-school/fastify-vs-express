@@ -31,13 +31,15 @@ for (const dir of ports) {
     assert.deepEqual(await failures(postgres, copy, 'test'), []);
   });
 
-  test(`${dir} lost ETags, gzipped bodies and OPTIONS`, () => {
+  test(`${dir} lost ETags and OPTIONS, and gzipped bodies except in plain3`, () => {
     const port = recordings.get(dir) as Recording;
     const status = (from: Recording, name: string) => from.get(name)?.status;
     assert.equal(status(express, 'GET again with If-None-Match'), 304);
     assert.equal(status(port, 'GET again with If-None-Match'), 200);
     assert.equal(status(express, 'gzipped JSON'), 201);
-    assert.ok([400, 415].includes(status(port, 'gzipped JSON') as number));
+    // plain3 wrote its own body parser and kept gzip.
+    const refused = [400, 415].includes(status(port, 'gzipped JSON') as number);
+    assert.equal(refused, basename(dir) !== 'plain3');
     assert.equal(status(express, 'OPTIONS /users'), 200);
     assert.equal(status(port, 'OPTIONS /users'), 404);
   });

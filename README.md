@@ -23,7 +23,7 @@ GET again with If-None-Match          304      200      200
 
 The article is [Fastify or Express? What a port changes while tests stay green](https://fullstack.school/fastify-vs-express/).
 
-- Every port passes the Express API's 21 tests and still loses `ETag` with its 304s, gzipped request bodies and automatic `OPTIONS`.
+- Every port passes the Express API's 21 tests and still loses `ETag` with its 304s and automatic `OPTIONS`. Eight of the nine also refuse gzipped request bodies.
 - No port coerces input or drops unknown fields: each one kept zod or switched those Fastify defaults off. `npm run plant` puts each default back in one port and counts who notices.
 - Fastify's 2.03x lead on a bare route is 1.16x to 1.23x on one invoice from Postgres and 1.02x to 1.11x on a list of 50.
 
@@ -81,12 +81,12 @@ For the replay, copy `src/app.ts` and `src/replay.ts`, then write your own `src/
 
 ## What the tests prove
 
-- `test/ports.test.ts`: every port passes the original 21 tests, loses the same three things, and refuses the wrong types and unknown fields Express refused.
+- `test/ports.test.ts`: every port passes the original 21 tests, loses ETags and `OPTIONS`, loses gzip except in `plain3`, and refuses the wrong types and unknown fields Express refused.
 - `test/plants.test.ts`: how many tests in the full suite, tests in the status-only copy and replayed requests notice each planted change. It also checks that `null` becomes a free invoice line, that a missing schema line drops a field, and that the two plugins restore the 304 and gzipped bodies.
 
 ## Limits
 
-- One API, one model and one day. Claude Code 2.1.358 with Claude Opus 5.6 made every port on 30 December 2026.
+- One API, one model and one day. Claude Code 2.1.358 with Claude Opus 5.6 made every port on 30 December 2026. The Postgres server given to each run was down during `plain3`, which started its own.
 - The load generator, Postgres and the server share the runner's 4 vCPUs. The ratios carry over better than the absolute numbers.
 - The replay only finds what it asks about. It runs on the same machine, so it can't see a server that listens on localhost only.
 
